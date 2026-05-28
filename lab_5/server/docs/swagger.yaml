@@ -1,0 +1,1724 @@
+basePath: /
+definitions:
+  request.EquipmentCreateRequest:
+    properties:
+      comment:
+        example: Новый комментарий.
+        type: string
+      description:
+        example: Системный блок в кабинете 101
+        type: string
+      img:
+        example: equipment/55/2f7c0c3b.png
+        type: string
+      invent_number:
+        example: 100001
+        minimum: 1
+        type: integer
+      is_active:
+        example: true
+        type: boolean
+      location_id:
+        example: 1
+        type: integer
+      model_id:
+        example: 1
+        type: integer
+      name:
+        example: ПК-01
+        maxLength: 200
+        type: string
+      status:
+        enum:
+        - available
+        - in_use
+        - maintenance
+        - written_off
+        example: available
+        type: string
+    required:
+    - invent_number
+    - model_id
+    type: object
+  request.EquipmentUpdateRequest:
+    properties:
+      comment:
+        example: Обновлён комментарий.
+        type: string
+      description:
+        example: Перенесён на склад
+        type: string
+      img:
+        example: equipment/55/2f7c0c3b.png
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      location_id:
+        example: 1
+        type: integer
+      name:
+        example: ПК-01
+        maxLength: 200
+        type: string
+      status:
+        enum:
+        - available
+        - in_use
+        - maintenance
+        - written_off
+        example: maintenance
+        type: string
+    type: object
+  request.LocationCreateRequest:
+    properties:
+      comment:
+        example: Примечание
+        type: string
+      description:
+        example: Первый этаж, левое крыло
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      name:
+        example: Кабинет 101
+        maxLength: 200
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  request.LocationUpdateRequest:
+    properties:
+      comment:
+        example: Примечание
+        type: string
+      description:
+        example: Обновлено
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      name:
+        example: Кабинет 101
+        type: string
+    type: object
+  request.ModelCreateRequest:
+    properties:
+      comment:
+        example: Комментарий.
+        type: string
+      count:
+        example: 0
+        minimum: 0
+        type: integer
+      description:
+        example: Intel i5, 8GB RAM
+        type: string
+      img:
+        example: models/10/cover.png
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      is_consumable:
+        example: false
+        type: boolean
+      name:
+        example: Dell Optiplex 7050
+        maxLength: 200
+        minLength: 1
+        type: string
+      type_id:
+        example: 1
+        type: integer
+    required:
+    - name
+    - type_id
+    type: object
+  request.ModelUpdateRequest:
+    properties:
+      comment:
+        example: Комментарий.
+        type: string
+      count:
+        example: 10
+        minimum: 0
+        type: integer
+      description:
+        example: Intel i5, 8GB RAM
+        type: string
+      img:
+        example: models/10/cover.png
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      is_consumable:
+        example: false
+        type: boolean
+      name:
+        example: Dell Optiplex 7050
+        type: string
+      type_id:
+        example: 1
+        type: integer
+    type: object
+  request.TicketCreateRequest:
+    properties:
+      comment:
+        example: Новый комментарий.
+        type: string
+      description:
+        example: После обновления Windows не стартует.
+        type: string
+      name:
+        example: Не включается ПК
+        maxLength: 200
+        type: string
+      type:
+        enum:
+        - repair
+        - network
+        - hardware
+        - software
+        example: repair
+        type: string
+    required:
+    - name
+    - type
+    type: object
+  request.TicketItemAddRequest:
+    properties:
+      comment:
+        example: Новый комментарий.
+        type: string
+      instance_id:
+        description: |-
+          Один из двух идентификаторов должен быть передан:
+          - instance_id: для выдачи конкретного экземпляра оборудования
+          - model_id: для расходников (по модели)
+        example: 1
+        type: integer
+      model_id:
+        example: 1
+        type: integer
+      quantity:
+        example: 1
+        minimum: 1
+        type: integer
+    type: object
+  request.TicketItemUpdateRequest:
+    properties:
+      comment:
+        example: Изменён комментарий.
+        type: string
+      quantity:
+        example: 2
+        minimum: 1
+        type: integer
+    type: object
+  request.TicketUpdateRequest:
+    properties:
+      comment:
+        example: Комментарий.
+        type: string
+      description:
+        example: Уточнение описания.
+        type: string
+      name:
+        example: Не включается ПК
+        maxLength: 200
+        type: string
+      type:
+        enum:
+        - repair
+        - network
+        - hardware
+        - software
+        example: repair
+        type: string
+    type: object
+  request.TypeCreateRequest:
+    properties:
+      comment:
+        example: Описание категории.
+        type: string
+      description:
+        example: Стационарные ПК и моноблоки
+        type: string
+      img:
+        example: types/3/cover.png
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      name:
+        example: Компьютеры
+        maxLength: 100
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  request.TypeUpdateRequest:
+    properties:
+      comment:
+        example: Обновлённое описание.
+        type: string
+      description:
+        example: Обновлённое описание
+        type: string
+      img:
+        example: types/3/cover.png
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      name:
+        example: Компьютеры
+        maxLength: 100
+        minLength: 1
+        type: string
+    type: object
+  request.UserAuthRequest:
+    properties:
+      login:
+        description: email or username
+        example: ivanov@example.com
+        type: string
+      password:
+        example: password
+        type: string
+    required:
+    - login
+    - password
+    type: object
+  request.UserRegisterRequest:
+    properties:
+      email:
+        example: ivanov@example.com
+        type: string
+      password:
+        example: password
+        minLength: 6
+        type: string
+      role:
+        enum:
+        - user
+        - laborant
+        - inventory_manager
+        - admin
+        example: user
+        type: string
+      username:
+        example: ivanov
+        maxLength: 100
+        minLength: 3
+        type: string
+    required:
+    - email
+    - password
+    - role
+    - username
+    type: object
+  request.WriteOffCreateRequest:
+    properties:
+      act_number:
+        example: ACT-2026-0001
+        maxLength: 128
+        minLength: 1
+        type: string
+      comment:
+        example: Комментарий
+        type: string
+      item_id:
+        description: |-
+          Один из вариантов:
+          - item_id: списание конкретного экземпляра
+          - model_id + quantity: списание расходника по модели
+        example: 1
+        type: integer
+      model_id:
+        example: 1
+        type: integer
+      name:
+        example: Акт списания
+        maxLength: 200
+        minLength: 1
+        type: string
+      quantity:
+        example: 1
+        minimum: 1
+        type: integer
+      reason:
+        example: Не подлежит ремонту
+        type: string
+    required:
+    - act_number
+    - name
+    type: object
+  response.Error:
+    properties:
+      code:
+        type: string
+      field:
+        description: валидация полей
+        type: string
+      message:
+        type: string
+    type: object
+  response.Meta:
+    properties:
+      calculated:
+        description: для вычисляемых полей
+        type: number
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+    type: object
+  response.Response:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/response.Error'
+      meta:
+        $ref: '#/definitions/response.Meta'
+      success:
+        type: boolean
+    type: object
+host: localhost:8000
+info:
+  contact:
+    name: API Support
+  description: REST API для учёта оборудования и приёма заявок на обслуживании на
+    кафедре ИСиТ ЗГУ
+  termsOfService: http://swagger.io/terms/
+  title: Inventory Web App API
+  version: "1.0"
+paths:
+  /api/activity:
+    get:
+      parameters:
+      - default: 50
+        description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        name: offset
+        type: integer
+      - description: Фильтр по типу
+        in: query
+        name: type
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Список действий (аудит)
+      tags:
+      - Activity
+  /api/equipment:
+    get:
+      parameters:
+      - description: Статус (код)
+        in: query
+        name: status
+        type: string
+      - description: Категория
+        in: query
+        name: category
+        type: string
+      - description: ID локации (местоположение)
+        in: query
+        name: location_id
+        type: integer
+      - description: Поиск по названию модели
+        in: query
+        name: search
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Список оборудования с фильтрацией
+      tags:
+      - Equipment
+    post:
+      parameters:
+      - description: Данные экземпляра
+        in: body
+        name: equipment
+        required: true
+        schema:
+          $ref: '#/definitions/request.EquipmentCreateRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Добавить оборудование (только admin)
+      tags:
+      - Equipment
+  /api/equipment/{id}:
+    delete:
+      parameters:
+      - description: ID экземпляра
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Удалить оборудование (заведующий/админ)
+      tags:
+      - Equipment
+    get:
+      parameters:
+      - description: ID экземпляра
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Получить оборудование по ID
+      tags:
+      - Equipment
+    put:
+      parameters:
+      - description: ID экземпляра
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля для обновления
+        in: body
+        name: equipment
+        required: true
+        schema:
+          $ref: '#/definitions/request.EquipmentUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Изменить оборудование (лаборант/заведующий/админ)
+      tags:
+      - Equipment
+  /api/files:
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: Файл
+        in: formData
+        name: file
+        required: true
+        type: file
+      - description: 'Префикс для ключа (например: users, equipment, models)'
+        in: query
+        name: prefix
+        type: string
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Загрузить файл в хранилище (MinIO)
+      tags:
+      - Files
+  /api/files/presign:
+    get:
+      parameters:
+      - description: Ключ объекта в бакете (например users/uuid.png)
+        in: query
+        name: key
+        required: true
+        type: string
+      - description: Время жизни ссылки в секундах (по умолчанию 900)
+        in: query
+        name: expires
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Получить временную ссылку (presigned) на чтение файла из MinIO
+      tags:
+      - Files
+  /api/health:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Проверка работоспособности сервиса
+      tags:
+      - System
+  /api/locations:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Список локаций
+      tags:
+      - Locations
+    post:
+      parameters:
+      - description: Поля локации
+        in: body
+        name: location
+        required: true
+        schema:
+          $ref: '#/definitions/request.LocationCreateRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Создать локацию (заведующий/админ)
+      tags:
+      - Locations
+  /api/locations/{id}:
+    delete:
+      parameters:
+      - description: ID локации
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Удалить локацию (заведующий/админ)
+      tags:
+      - Locations
+    get:
+      parameters:
+      - description: ID локации
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Получить локацию по ID
+      tags:
+      - Locations
+    put:
+      parameters:
+      - description: ID локации
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля локации
+        in: body
+        name: location
+        required: true
+        schema:
+          $ref: '#/definitions/request.LocationUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Изменить локацию (заведующий/админ)
+      tags:
+      - Locations
+  /api/models:
+    get:
+      parameters:
+      - description: Фильтр по ID категории
+        in: query
+        name: type_id
+        type: integer
+      - description: Фильтр расходники/нет
+        in: query
+        name: consumable
+        type: boolean
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Список моделей оборудования
+      tags:
+      - Models
+    post:
+      parameters:
+      - description: Поля модели
+        in: body
+        name: model
+        required: true
+        schema:
+          $ref: '#/definitions/request.ModelCreateRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Создать модель оборудования (заведующий/админ)
+      tags:
+      - Models
+  /api/models/{id}:
+    delete:
+      parameters:
+      - description: ID модели
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Удалить модель оборудования (заведующий/админ)
+      tags:
+      - Models
+    get:
+      parameters:
+      - description: ID модели
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Получить модель оборудования по ID
+      tags:
+      - Models
+    put:
+      parameters:
+      - description: ID модели
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля модели
+        in: body
+        name: model
+        required: true
+        schema:
+          $ref: '#/definitions/request.ModelUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Изменить модель оборудования (заведующий/админ)
+      tags:
+      - Models
+  /api/reports/equipment-status:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 'Отчёт: количество оборудования по статусам'
+      tags:
+      - Reports
+  /api/reports/laborant-load:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: 'Отчёт: нагрузка лаборантов (завершённые заявки)'
+      tags:
+      - Reports
+  /api/tickets:
+    get:
+      parameters:
+      - description: Фильтр по статусу
+        in: query
+        name: status
+        type: string
+      - description: Фильтр по автору
+        in: query
+        name: author_id
+        type: integer
+      - description: Фильтр по исполнителю
+        in: query
+        name: laborant_id
+        type: integer
+      - description: Фильтр по типу
+        in: query
+        name: type
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Список заявок (с фильтрацией)
+      tags:
+      - Tickets
+    post:
+      parameters:
+      - description: Поля для создания
+        in: body
+        name: ticket
+        required: true
+        schema:
+          $ref: '#/definitions/request.TicketCreateRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Создать новую заявку-черновик
+      tags:
+      - Tickets
+  /api/tickets/{id}:
+    delete:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Удалить заявку (только черновик, только создатель)
+      tags:
+      - Tickets
+    get:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Получить заявку по ID с элементами
+      tags:
+      - Tickets
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля для обновления
+        in: body
+        name: ticket
+        required: true
+        schema:
+          $ref: '#/definitions/request.TicketUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Изменить поля заявки (только черновик, только создатель)
+      tags:
+      - Tickets
+  /api/tickets/{id}/cancel:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Отменить заявку (заведующий/админ; можно чужие)
+      tags:
+      - Tickets
+  /api/tickets/{id}/complete:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Завершить заявку (только модератор)
+      tags:
+      - Tickets
+  /api/tickets/{id}/form:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Сформировать заявку (перевод из черновика)
+      tags:
+      - Tickets
+  /api/tickets/{id}/items:
+    post:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля элемента заявки
+        in: body
+        name: item
+        required: true
+        schema:
+          $ref: '#/definitions/request.TicketItemAddRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Добавить оборудование в заявку-черновик
+      tags:
+      - TicketItems
+  /api/tickets/{id}/items/{equipment_id}:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID оборудования
+        in: path
+        name: equipment_id
+        required: true
+        type: integer
+      - description: Поля для обновления
+        in: body
+        name: item
+        required: true
+        schema:
+          $ref: '#/definitions/request.TicketItemUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Изменить количество или комментарий элемента
+      tags:
+      - TicketItems
+  /api/tickets/{id}/items/by-id/{item_id}:
+    delete:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID элемента заявки
+        in: path
+        name: item_id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Удалить элемент заявки по ID элемента (универсально)
+      tags:
+      - TicketItems
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID элемента заявки
+        in: path
+        name: item_id
+        required: true
+        type: integer
+      - description: Поля для обновления
+        in: body
+        name: item
+        required: true
+        schema:
+          $ref: '#/definitions/request.TicketItemUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Изменить количество или комментарий элемента по ID элемента (универсально)
+      tags:
+      - TicketItems
+  /api/tickets/{id}/reject:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Отклонить заявку (только модератор)
+      tags:
+      - Tickets
+  /api/tickets/{ticket_id}/items/{equipment_id}:
+    delete:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: ticket_id
+        required: true
+        type: integer
+      - description: ID оборудования
+        in: path
+        name: equipment_id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Удалить оборудование из заявки
+      tags:
+      - TicketItems
+  /api/types:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Список типов (категорий) оборудования
+      tags:
+      - Types
+    post:
+      parameters:
+      - description: Поля категории
+        in: body
+        name: type
+        required: true
+        schema:
+          $ref: '#/definitions/request.TypeCreateRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Создать тип (категорию) оборудования (заведующий/админ)
+      tags:
+      - Types
+  /api/types/{id}:
+    delete:
+      parameters:
+      - description: ID категории
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Удалить тип (категорию) оборудования (заведующий/админ)
+      tags:
+      - Types
+    get:
+      parameters:
+      - description: ID категории
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Получить тип (категорию) оборудования по ID
+      tags:
+      - Types
+    put:
+      parameters:
+      - description: ID категории
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля категории
+        in: body
+        name: type
+        required: true
+        schema:
+          $ref: '#/definitions/request.TypeUpdateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Изменить тип (категорию) оборудования (заведующий/админ)
+      tags:
+      - Types
+  /api/users:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Список пользователей (только заведующий/админ)
+      tags:
+      - Users
+  /api/users/{id}:
+    get:
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Пользователь по ID (только заведующий/админ)
+      tags:
+      - Users
+  /api/users/auth:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: login (email или username) + password
+        in: body
+        name: credentials
+        required: true
+        schema:
+          $ref: '#/definitions/request.UserAuthRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Аутентификация (JWT + Redis session + cookie)
+      tags:
+      - Users
+  /api/users/logout:
+    post:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Деавторизация (удаление Redis-сессии + очистка cookie)
+      tags:
+      - Users
+  /api/users/me:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Текущий пользователь
+      tags:
+      - Users
+  /api/users/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Данные регистрации
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/request.UserRegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Регистрация пользователя
+      tags:
+      - Users
+  /api/writeoffs:
+    get:
+      parameters:
+      - default: 50
+        description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        name: offset
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Список списаний
+      tags:
+      - WriteOffs
+    post:
+      parameters:
+      - description: Поля списания
+        in: body
+        name: writeoff
+        required: true
+        schema:
+          $ref: '#/definitions/request.WriteOffCreateRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Списать оборудование/расходник (заведующий/админ)
+      tags:
+      - WriteOffs
+  /api/writeoffs/{id}:
+    get:
+      parameters:
+      - description: ID списания
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Получить списание по ID
+      tags:
+      - WriteOffs
+schemes:
+- http
+securityDefinitions:
+  BearerAuth:
+    description: 'JWT access token. Формат: `Bearer <token>`'
+    in: header
+    name: Authorization
+    type: apiKey
+  CookieAuth:
+    in: cookie
+    name: access_token
+    type: apiKey
+swagger: "2.0"

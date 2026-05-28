@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая заявка</title>
+    <link rel="stylesheet" href="/static/styles/create-ticket.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/index" class="logo">ЗГУ Кафедра ИСиТ</a>
+        <nav class="header-nav">
+            <span>{{ .time }}</span>
+            <a href="/help">Помощь</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <h2>Новая заявка</h2>
+            
+            {{ if .error }}
+            <div class="alert-error">{{ .error }}</div>
+            {{ end }}
+
+            <form method="POST" action="/create-ticket">
+                <div class="form-group">
+                    <label for="title">Тема</label>
+                    <input type="text" id="title" name="title" class="form-control" 
+                           placeholder="Краткое описание проблемы" value="{{ .old_title }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="laborant">Лаборант</label>
+                    <select id="laborant" name="laborant" class="form-control" required>
+                        <option value="">-- Выберите --</option>
+                        {{ range .laborants }}
+                        <option value="{{ . }}">{{ . }}</option>
+                        {{ end }}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Описание</label>
+                    <textarea id="description" name="description" class="form-control" 
+                              placeholder="Подробности..." required>{{ .old_desc }}</textarea>
+                </div>
+
+                <input type="hidden" name="author" value="Пользователь">
+
+                <button type="submit" class="btn-submit">Отправить</button>
+                <a href="/laborants" class="btn-cancel">Отмена</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

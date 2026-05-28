@@ -1,0 +1,19 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-merge-conflict
+      - id: end-of-file-fixer    
+      - id: mixed-line-ending    # LF
+        args: ['--fix=lf']
+  - repo: https://github.com/tekwizely/pre-commit-golang
+    rev: v1.0.0-rc.4
+    hooks:
+      - id: go-fmt        # форматирование 
+      - id: go-imports    # оптимизация импортов
+      - id: go-vet        # статический анализ
+        args: ["./..."]  
+        pass_filenames: false
+      - id: go-mod-tidy   # проверка чистоты go.mod

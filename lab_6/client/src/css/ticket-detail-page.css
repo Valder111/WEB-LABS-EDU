@@ -1,0 +1,18 @@
+/* Страница деталей заявки (TicketDetailPage) */
+
+.ticket-detail__laborant-actions {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.ticket-detail__draft-actions {
+  margin-bottom: 16px;
+}
+
+.ticket-detail__muted-hint {
+  margin-bottom: 12px;
+}
+
+.ticket-detail__picker-actions {
+  margin-top: 12px;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Лаборанты ИСиТ</title>
+    <link rel="stylesheet" href="/static/styles/laborants_style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/index" class="logo">ЗГУ Кафедра ИСиТ</a>
+        <div>
+            <span>{{ .time }}</span>
+            <span style="margin-left: 20px;">Помощь</span>
+            <span style="margin-left: 20px;">Профиль</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="tickets">
+            <h3>Заявки</h3>
+            {{ range .tickets }}
+            <div class="ticket">
+                <b>{{ .Title }}</b><br>
+                <small>Лаборант: {{ .Laborant }} | {{ .CreatedAt }} | <span class="status">{{ .Status }}</span></small>
+            </div>
+            {{ else }}
+            <p>Нет заявок</p>
+            {{ end }}
+        </div>
+
+        <div class="form-section">
+            <h3>Новая заявка</h3>
+            <form method="POST" action="/create-ticket">
+                <input type="text" name="title" placeholder="Тема" required><br>
+                <textarea name="description" placeholder="Описание" rows="3" required></textarea><br>
+                <select name="laborant" required>
+                    <option value="">Выберите лаборанта</option>
+                    <option value="Киселёв И.М.">Киселёв И.М.</option>
+                    <option value="Поляков Н.В.">Поляков Н.В.</option> <!--Будущая смена-->
+                </select><br>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

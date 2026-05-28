@@ -1,0 +1,444 @@
+basePath: /
+definitions:
+  response.Error:
+    properties:
+      code:
+        type: string
+      field:
+        description: валидация полей
+        type: string
+      message:
+        type: string
+    type: object
+  response.Meta:
+    properties:
+      calculated:
+        description: для вычисляемых полей
+        type: number
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+    type: object
+  response.Response:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/response.Error'
+      meta:
+        $ref: '#/definitions/response.Meta'
+      success:
+        type: boolean
+    type: object
+host: localhost:8000
+info:
+  contact:
+    name: API Support
+  description: REST API для учёта оборудования и приёма заявок на обслуживании на
+    кафедре ИСиТ ЗГУ
+  termsOfService: http://swagger.io/terms/
+  title: Inventory Web App API
+  version: "1.0"
+paths:
+  /api/activity:
+    get:
+      parameters:
+      - default: 50
+        description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Смещение
+        in: query
+        name: offset
+        type: integer
+      - description: Фильтр по типу сущности
+        in: query
+        name: entity_type
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Список действий (аудит)
+      tags:
+      - Activity
+  /api/equipment:
+    get:
+      parameters:
+      - description: Статус (код)
+        in: query
+        name: status
+        type: string
+      - description: Категория
+        in: query
+        name: category
+        type: string
+      - description: Локация
+        in: query
+        name: location
+        type: string
+      - description: Поиск по названию модели
+        in: query
+        name: search
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Список оборудования с фильтрацией
+      tags:
+      - Equipment
+    post:
+      parameters:
+      - description: Данные экземпляра
+        in: body
+        name: equipment
+        required: true
+        schema:
+          type: object
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+      security:
+      - BearerAuth: []
+      summary: Добавить оборудование (только admin)
+      tags:
+      - Equipment
+  /api/equipment/{id}:
+    get:
+      parameters:
+      - description: ID экземпляра
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Получить оборудование по ID
+      tags:
+      - Equipment
+  /api/health:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Проверка работоспособности сервиса
+      tags:
+      - System
+  /api/reports/equipment-status:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 'Отчёт: количество оборудования по статусам'
+      tags:
+      - Reports
+  /api/reports/laborant-load:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 'Отчёт: нагрузка лаборантов (завершённые заявки)'
+      tags:
+      - Reports
+  /api/tickets:
+    get:
+      parameters:
+      - description: Фильтр по статусу (код)
+        in: query
+        name: status
+        type: string
+      - description: Фильтр по автору
+        in: query
+        name: author_id
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Список заявок (с фильтрацией)
+      tags:
+      - Tickets
+  /api/tickets/{id}:
+    delete:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Удалить заявку (только черновик, только создатель)
+      tags:
+      - Tickets
+    get:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Получить заявку по ID с элементами
+      tags:
+      - Tickets
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: title, description, priority
+        in: body
+        name: ticket
+        required: true
+        schema:
+          type: object
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Изменить поля заявки (только черновик, только создатель)
+      tags:
+      - Tickets
+  /api/tickets/{id}/complete:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Завершить заявку (только модератор)
+      tags:
+      - Tickets
+  /api/tickets/{id}/form:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Сформировать заявку (перевод из черновика)
+      tags:
+      - Tickets
+  /api/tickets/{id}/reject:
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Отклонить заявку (только модератор)
+      tags:
+      - Tickets
+  /api/tickets/{ticket_id}/items:
+    post:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: ticket_id
+        required: true
+        type: integer
+      - description: instance_id, quantity, comment, action_type
+        in: body
+        name: item
+        required: true
+        schema:
+          type: object
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Добавить оборудование в заявку-черновик
+      tags:
+      - TicketItems
+  /api/tickets/{ticket_id}/items/{equipment_id}:
+    delete:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: ticket_id
+        required: true
+        type: integer
+      - description: ID оборудования
+        in: path
+        name: equipment_id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Удалить оборудование из заявки
+      tags:
+      - TicketItems
+    put:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: ticket_id
+        required: true
+        type: integer
+      - description: ID оборудования
+        in: path
+        name: equipment_id
+        required: true
+        type: integer
+      - description: quantity, comment
+        in: body
+        name: item
+        required: true
+        schema:
+          type: object
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Изменить количество или комментарий элемента
+      tags:
+      - TicketItems
+  /api/users/auth:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Аутентификация (заглушка)
+      tags:
+      - Users
+  /api/users/logout:
+    post:
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Деавторизация (заглушка)
+      tags:
+      - Users
+  /api/users/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: username, email, password, role
+        in: body
+        name: user
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Error'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Error'
+      summary: Регистрация пользователя
+      tags:
+      - Users
+schemes:
+- http
+swagger: "2.0"

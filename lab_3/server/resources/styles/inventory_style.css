@@ -1,0 +1,117 @@
+/* Базовые настройки страницы */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+/* Стили шапки (Header) */
+.header {
+    background: #1a1a1a;
+    color: rgb(255, 255, 255);
+    padding: 30px 20px;
+    margin: -20px -20px 20px -20px; /* Растягиваем на всю ширину */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #4fc3f7;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.header-nav span {
+    color: #ccc;
+    margin-left: 20px;
+    font-size: 0.9rem;
+}
+
+.header-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.header-nav a:hover {
+    color: #4fc3f7;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.search-bar button {
+    padding: 8px 20px;
+    background: #ddd;
+    border: 1px solid #999;
+    cursor: pointer;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #d9d9d9;
+    border: 1px solid #333;
+    padding: 15px;
+    width: 350px;
+    display: flex;
+    gap: 15px;
+}
+
+.card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.card-info {
+    flex: 1;
+}
+
+.card-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.card-info div {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.card-info b {
+    font-weight: bold;
+}
+
+.btn-cancel-action {
+    background-color: #dc3545; /* TMP-VARiant*/
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+    transition: background 0.2s;
+}
+.btn-cancel-action:hover {
+    background-color: #c82333;
+}

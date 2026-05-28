@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кафедра ИСиТ</title>
+    <link rel="stylesheet" href="/static/styles/index_style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/index" class="logo">ЗГУ Кафедра ИСиТ</a>
+        <nav class="header-nav">
+            <span>{{ .time }}</span>
+            <a href="/help">Помощь</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="box" onclick="location.href='/inventory'">
+            <h2>Инвентарь и оборудование</h2>
+            <p>ПЛЕЙСХОЛДЕР</p>
+        </div>
+        <div class="box" onclick="location.href='/laborants'">
+            <h2>Лаборанты ИСиТ</h2>
+            <p>ПЛЕЙСХОЛДЕР</p>
+        </div>
+        <div class="sidebar">
+            <h3>Последние действия:</h3>
+            {{ range .activities }}
+            <div class="action">
+                <b>{{ .Action }}:</b> {{ .Object }}
+                <small>{{ .Author }} | {{ .CreatedAt }}</small>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</body>
+</html>

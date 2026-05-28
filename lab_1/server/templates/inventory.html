@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Инвентарь - Кафедра ИСиТ</title>
+    <link rel="stylesheet" href="/static/styles/inventory_style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/index" class="logo">ЗГУ Кафедра ИСиТ</a>
+        <div>
+            <span>{{ .time }}</span>
+            <span style="margin-left: 20px;">Помощь</span>
+            <span style="margin-left: 20px;">Профиль</span>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <form method="GET" action="/inventory">
+            <input type="text" name="query" placeholder="Поиск..." value="{{ .query }}">
+            <button type="submit">Найти</button>
+        </form>
+        <button>Добавить объект</button>
+    </div>
+
+    <div class="cards">
+        {{ range .inventorys }}
+        <div class="card">
+            <img src="/static/img/inventory_{{ .ID }}.jpg" alt="{{ .Title }}">
+            <div class="card-info">
+                <div class="card-title">{{ .Title }}</div>
+                <div><b>Тип:</b> {{ .Type }}</div>
+                <div><b>Расположение:</b> {{ .Place }}</div>
+                <div><b>Количество:</b> {{ .Count }}</div>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</body>
+</html>

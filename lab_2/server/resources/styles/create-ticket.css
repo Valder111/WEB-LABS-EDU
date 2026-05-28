@@ -1,0 +1,140 @@
+/* Базовые настройки страницы */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+/* Стили шапки (Header) */
+.header {
+    background: #1a1a1a;
+    color: rgb(255, 255, 255);
+    padding: 30px 20px;
+    margin: -20px -20px 20px -20px; /* Растягиваем на всю ширину */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #4fc3f7;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.header-nav span {
+    color: #ccc;
+    margin-left: 20px;
+    font-size: 0.9rem;
+}
+
+.header-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.header-nav a:hover {
+    color: #4fc3f7;
+}
+
+/* Контейнер формы */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Карточка формы */
+.form-card {
+    background: #fff;
+    border: 2px solid #999;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.form-card h2 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #4fc3f7;
+    padding-bottom: 10px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+/* Группы полей */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Поля ввода */
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    box-sizing: border-box; /* Важно для отступов */
+    font-family: inherit;
+    border-radius: 4px;
+}
+
+.form-control:focus {
+    border-color: #4fc3f7;
+    outline: none;
+    box-shadow: 0 0 5px rgba(79, 195, 247, 0.3);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Кнопки */
+.btn-submit {
+    background-color: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.btn-submit:hover {
+    background-color: #4fc3f7;
+    color: #1a1a1a;
+}
+
+.btn-cancel {
+    display: inline-block;
+    margin-left: 15px;
+    color: #666;
+    text-decoration: none;
+    padding: 12px 10px;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.btn-cancel:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+/* Сообщения об ошибках */
+.alert-error {
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    color: #c62828;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}

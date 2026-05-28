@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаборанты ИСиТ</title>
+    <link rel="stylesheet" href="/static/styles/laborants_style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/index" class="logo">ЗГУ Кафедра ИСиТ</a>
+        <nav class="header-nav">
+            <span>{{ .time }}</span>
+            <a href="/help">Помощь</a>
+            <a href="/profile">Профиль</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="tickets">
+            <h3>Заявки</h3>
+            {{ range .tickets }}
+            <div class="ticket">
+                <b>{{ .Title }}</b><br>
+                <small>Лаборант: {{ .Laborant }} | {{ .CreatedAt }} | <span class="status">{{ .Status }}</span></small>
+            </div>
+            {{ else }}
+            <p>Нет заявок</p>
+            {{ end }}
+        </div>
+
+        <div class="form-section">
+            <h3>Новая заявка</h3>
+            <a href="/create-ticket" class="btn-submit">Сформировать</a>
+            
+            <!-- (TMP) -->
+            <div style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 15px;">
+                <form action="/delete-last-draft" method="POST" onsubmit="return confirm('Удалить последний черновик?');">
+                    <button type="submit" class="btn-delete-tmp">
+                         Отменить черновик (SQL)
+                    </button>
+                </form>
+                <small>
+                    *Временная логика: удаляет последний черновик
+                </small>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

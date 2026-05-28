@@ -1,0 +1,22 @@
+/* TMP Cache Source Banner Styles */
+.cache-source-banner {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border, #ccc);
+  background: var(--surface-muted, #f5f5f5);
+  color: var(--text-muted, #555);
+}
+
+.cache-source-banner--hit {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.cache-source-banner--miss {
+  border-color: #1565c0;
+  background: #e3f2fd;
+  color: #0d47a1;
+}
