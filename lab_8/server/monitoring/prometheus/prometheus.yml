@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "invent-backend"
+    metrics_path: /metrics
+    static_configs:
+      # Бэкенд запускается на хосте (go run). Из контейнеров используем host.docker.internal.
+      - targets: ["host.docker.internal:8000"]
